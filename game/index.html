@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEBREAKERS — a card duel ruled by the tide</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="sea">
+  <div class="wave wave-a"></div>
+  <div class="wave wave-b"></div>
+  <div id="bubbles"></div>
+
+  <!-- TITLE -->
+  <section id="screen-title" class="screen active">
+    <div class="title-fan" aria-hidden="true">
+      <div class="fan-card reef"><span class="fc-val">9</span><span class="fc-glyph">≈</span><span class="fc-name">REEF</span></div>
+      <div class="fan-card surge"><span class="fc-val">5</span><span class="fc-glyph">✦</span><span class="fc-name">SURGE</span></div>
+      <div class="fan-card ember"><span class="fc-val">8</span><span class="fc-glyph">▲</span><span class="fc-name">EMBER</span></div>
+      <div class="fan-card stone"><span class="fc-val">7</span><span class="fc-glyph">⬟</span><span class="fc-name">STONE</span></div>
+    </div>
+    <h1 class="game-title">TIDE<span>BREAKERS</span></h1>
+    <p class="tagline">A card duel where winning a trick moves the tide —<br>and the tide decides which suit rules the next one.</p>
+    <div class="howto">
+      <div class="how"><b>1 · Commit in secret</b><p>Both captains pick a card blind, then flip together. Trump beats plain, higher value wins inside a class, and the winner banks <em>both</em> cards' values.</p></div>
+      <div class="how"><b>2 · Move the tide</b><p>The winning card's tide pips shift the tide, rotating trump <span class="c-stone">Stone →</span> <span class="c-reef">Reef →</span> <span class="c-ember">Ember</span>. Win ugly now, or set up your hand?</p></div>
+      <div class="how"><b>3 · Break it</b><p><span class="c-surge">✦ Surge</span> is wild trump. <span class="c-anchor">⚓ Anchor</span> can't be trumped and freezes the tide. Most points after 9 tricks takes the harbour.</p></div>
+    </div>
+    <button id="btn-start" class="big-btn">⚓ &nbsp;Sail into the duel</button>
+    <p class="keys-hint">Mouse or keys <kbd>1</kbd>–<kbd>5</kbd> pick a card · <kbd>Enter</kbd> play · <kbd>R</kbd> restart · <kbd>M</kbd> mute</p>
+  </section>
+
+  <!-- TABLE -->
+  <section id="screen-table" class="screen">
+    <header id="hud">
+      <div class="hud-side foe-side">
+        <div class="avatar foe-avatar">🧔</div>
+        <div>
+          <div class="hud-name">CAPTAIN BRINE</div>
+          <div class="score-bar"><div id="foe-bar" class="bar-fill foe-fill"></div></div>
+        </div>
+        <div id="foe-score" class="hud-score">0</div>
+      </div>
+
+      <div id="tide-box">
+        <div id="tide-label">TIDE TRUMP</div>
+        <div id="tide-suit">≈ REEF</div>
+        <div id="tide-track">
+          <span class="tide-seg seg-stone">⬟</span><span class="tide-seg seg-reef">≈</span><span class="tide-seg seg-ember">▲</span>
+          <div id="tide-marker">▼</div>
+        </div>
+        <div id="trick-label">TRICK 1 / 9</div>
+      </div>
+
+      <div class="hud-side you-side">
+        <div id="you-score" class="hud-score">0</div>
+        <div>
+          <div class="hud-name">YOU · HARBOUR CHALLENGER</div>
+          <div class="score-bar"><div id="you-bar" class="bar-fill you-fill"></div></div>
+        </div>
+        <div class="avatar you-avatar">🦀</div>
+      </div>
+    </header>
+
+    <div id="foe-hand" class="hand foe-hand" aria-label="Captain Brine's hand"></div>
+
+    <div id="table-center">
+      <div id="deck-pile" title="Draw deck">
+        <div class="deck-card"></div><div class="deck-card"></div><div class="deck-card top"></div>
+        <div id="deck-count">23</div>
+      </div>
+      <div class="play-slot">
+        <div class="slot-label">BRINE PLAYS</div>
+        <div id="slot-foe" class="slot"></div>
+      </div>
+      <div id="vs-badge">VS</div>
+      <div class="play-slot">
+        <div class="slot-label">YOU PLAY</div>
+        <div id="slot-you" class="slot"></div>
+      </div>
+      <div id="log-box">
+        <div id="log-title">HARBOUR LOG</div>
+        <ul id="log"></ul>
+      </div>
+    </div>
+
+    <div id="banner" class="hidden"></div>
+    <div id="prompt">Your lead — pick a card.</div>
+
+    <div id="you-hand" class="hand you-hand" aria-label="Your hand"></div>
+
+    <footer id="table-foot">
+      <button id="btn-play" class="big-btn small" disabled>Play card</button>
+      <button id="btn-restart" class="ghost-btn">↻ Restart</button>
+      <button id="btn-mute" class="ghost-btn">🔊 Sound</button>
+      <span class="foot-hint">Trump beats non-trump · winner banks both values · winning pips move the tide</span>
+    </footer>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen">
+    <div id="end-art" aria-hidden="true"></div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-sub">The harbour is yours.</p>
+    <div id="end-stats"></div>
+    <button id="btn-again" class="big-btn">⚓ &nbsp;Sail again</button>
+    <button id="btn-title" class="ghost-btn">Back to title</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
